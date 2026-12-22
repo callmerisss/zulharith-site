@@ -1,4 +1,4 @@
-const SUPABASE_URL="https://mesaszwdqcrzlpwnlhzf.supabase.co",SUPABASE_KEY="sb_publishable_ufV3JHtv5IZXw3UqZlLLXw_Qqv_NnME",API="https://zulharith-api.zzzick123.workers.dev";
+const SUPABASE_URL="https://ugnoziygsbztojssoidw.supabase.co",SUPABASE_KEY="sb_publishable_2FtsfHFMQRUF80gvio1n-Q_msRLDoUK",API="https://zulharith-api.zzzick123.workers.dev";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fmt=b=>b<1048576?Math.max(1,Math.round(b/1024))+" KB":(b/1048576).toFixed(1)+" MB";
