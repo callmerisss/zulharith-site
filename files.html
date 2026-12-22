@@ -9,7 +9,7 @@
 </style></head>
 <body data-title="File transfer">
 <div class="wrap" id="m" hidden><div class="top" id="bar"></div>
-  <label class="drop" id="dz"><span class="big">📤</span><b>Drop files here</b><span class="muted">or tap to choose · up to 10 MB each</span><input id="f" type="file" multiple hidden></label>
+  <label class="drop" id="dz"><span class="big">📤</span><b>Drop files here</b><span class="muted">or tap to choose · up to 100 MB each</span><input id="f" type="file" multiple hidden></label>
   <p class="muted" id="st"></p><div id="list"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -26,7 +26,7 @@ async function load(){
 }
 async function add(list){
   for(const f of list){
-    if(f.size>10485760){$("st").textContent=f.name+" is over 10 MB.";continue}
+    if(f.size>104857600){$("st").textContent=f.name+" is over 100 MB.";continue}
     $("st").textContent="Uploading "+f.name+"…";
     try{const path=await upload(f);const {error}=await sb.from("files").insert({name:f.name,size:f.size,type:f.type,path,kind:"file"});if(error){await removeFile(path);throw 0}}
     catch(e){$("st").textContent="Could not upload "+f.name+".";return}
