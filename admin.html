@@ -34,8 +34,12 @@ h1{font-size:2.2rem;margin-bottom:6px}.sub{color:var(--muted);margin:0 0 22px}
 <script>
 const SUPABASE_URL="https://ugnoziygsbztojssoidw.supabase.co";
 const SUPABASE_KEY="sb_publishable_2FtsfHFMQRUF80gvio1n-Q_msRLDoUK";
-const ADMIN="zzzick123@gmail.com"; // only this email may use the admin pages
-const isAdmin=u=>((u&&u.email)||"").toLowerCase()===ADMIN;
+const ADMINS = [
+  "zzzick123@gmail.com",
+  "bazdlinahmad@gmail.com"
+];
+const isAdmin = u =>
+  u && ADMINS.includes((u.email || "").toLowerCase());
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const msg=document.getElementById("msg");
 // Already signed in? Admin goes to the dashboard, everyone else goes to the tools page.
