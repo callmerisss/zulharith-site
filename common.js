@@ -36,9 +36,12 @@ async function removeFile(k){try{await api("/file?key="+encodeURIComponent(k),{m
 async function boot(start){
   const {data}=await sb.auth.getSession();
   if(!data.session){location.replace("/admin");return}
-  if((data.session.user.email||"").toLowerCase()!=="zzzick123@gmail.com"){location.replace("/tools");return}
   // Away for more than 30 minutes? Log out.
   if(isIdle()){logout();return}
+  // Role comes from the database (staff table): "lead" or "admin"
+  const {data:role,error}=await sb.rpc("my_role");
+  if(error){document.body.insertAdjacentHTML("beforeend",'<p style="text-align:center;padding:40px">Could not check your account. Please refresh.</p>');return}
+  if(role!=="lead"&&role!=="admin"){logout();return}
   touch();
   sb.auth.onAuthStateChange(e=>{if(e==="SIGNED_OUT")location.replace("/admin")});
 
@@ -53,7 +56,7 @@ async function boot(start){
   const t=document.body.dataset.title;
   if(t)$("bar").innerHTML=`<div><a class="back" href="/adminmain">← Dashboard</a><h1>${esc(t)}</h1></div><button class="btn sm" id="out">Log out</button>`;
   $("out").onclick=logout;
-  $("m").hidden=false;start();
+  $("m").hidden=false;start(role);
 }
 
 // Re-run fn whenever the table changes (waits 250ms so bursts, like uploading 5 photos, cause one refresh)

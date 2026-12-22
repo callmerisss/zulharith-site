@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script src="theme.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Happy New Year</title>
+<link rel="stylesheet" href="common.css">
+<style>.hb{text-align:center;padding:60px 22px}.hb .big{font-size:4rem}.hb h2{font-size:clamp(2rem,8vw,3.4rem);margin:12px 0}</style></head><body>
+<div class="wrap" id="m" hidden><div class="top" id="bar"></div>
+  <div class="card hb" id="c" hidden><div class="big">🎆🥂💛</div><h2>Happy New Year, Sayang!</h2><p>Your special message goes here.</p></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="common.js"></script>
+<script>
+document.body.dataset.title="New Year";
+boot(async()=>{
+  const {data}=await sb.rpc("has_special",{p_event:"newyear2027"});
+  if(data!==true){location.replace("/adminmain");return}
+  $("c").hidden=false;
+});
+</script></body></html>

@@ -34,16 +34,15 @@ h1{font-size:2.2rem;margin-bottom:6px}.sub{color:var(--muted);margin:0 0 22px}
 <script>
 const SUPABASE_URL="https://ugnoziygsbztojssoidw.supabase.co";
 const SUPABASE_KEY="sb_publishable_2FtsfHFMQRUF80gvio1n-Q_msRLDoUK";
-const ADMINS = [
-  "zzzick123@gmail.com",
-  "bazdlinahmad@gmail.com"
-];
-const isAdmin = u =>
-  u && ADMINS.includes((u.email || "").toLowerCase());
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const msg=document.getElementById("msg");
-// Already signed in? Admin goes to the dashboard, everyone else goes to the tools page.
-sb.auth.getSession().then(({data})=>{if(data.session)location.replace(isAdmin(data.session.user)?"/adminmain":"/tools")});
+const isStaff=async()=>{const {data}=await sb.rpc("my_role");return data==="lead"||data==="admin"};
+const forget=async()=>{
+  await Promise.race([sb.auth.signOut({scope:"local"}),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+  try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(x){}
+};
+// Already signed in as staff? Go to the dashboard.
+sb.auth.getSession().then(async({data})=>{if(data.session&&await isStaff())location.replace("/adminmain")});
 document.getElementById("f").addEventListener("submit",async e=>{
   e.preventDefault();msg.textContent="";
   const tk=window.turnstile?turnstile.getResponse():"";
@@ -56,9 +55,8 @@ document.getElementById("f").addEventListener("submit",async e=>{
     msg.textContent=/captcha/i.test(error.message)?"The human check failed. Try again.":/confirm/i.test(error.message)?"This account's email is not confirmed yet.":"Wrong email or password. Try again.";
     reset();return;
   }
-  if(!isAdmin(data.user)){ // a normal user: sign them out again and give the same generic message
-    await Promise.race([sb.auth.signOut({scope:"local"}),new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
-    try{Object.keys(localStorage).filter(k=>/^sb-.*-auth-token/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(x){}
+  if(!await isStaff()){ // not one of the two admins
+    await forget();
     msg.textContent="Wrong email or password. Try again.";reset();return;
   }
   location.replace("/adminmain");
