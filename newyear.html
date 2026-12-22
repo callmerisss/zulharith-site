@@ -1,43 +1,121 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Happy New Year</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans&display=swap">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>For you</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=DM+Sans&display=swap">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;overflow-x:hidden;background:linear-gradient(#0a0920,#2a1656 70%,#5a1f55) fixed;color:#fff;font:17px/1.7 "DM Sans",system-ui,sans-serif;text-align:center;touch-action:manipulation}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main{position:relative;padding:70px 22px;max-width:460px}
-h1{font:700 clamp(2.8rem,13vw,4.6rem)/1.05 "Bricolage Grotesque",sans-serif;color:#ffd36e;text-shadow:0 0 28px #ffd36e88;margin:0 0 24px}
-#env{font-size:6rem;background:none;border:0;cursor:pointer;animation:hop 1.6s ease-in-out infinite}
-@keyframes hop{50%{transform:translateY(-12px) rotate(5deg)}}
-#letter{background:#fff8ec;color:#3b2450;border-radius:20px;padding:26px 22px;box-shadow:0 0 50px #ffd36e66;animation:open .8s cubic-bezier(.3,1.4,.5,1)}
-@keyframes open{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
-a{position:fixed;top:14px;left:14px;color:#fff;text-decoration:none;padding:7px 15px;border-radius:99px;background:#fff2}
+body{margin:0;background:#05030a;color:#f6eefe;font:17px/1.8 "DM Sans",system-ui,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2{font-family:"Dancing Script",cursive;font-weight:700;margin:0;line-height:1.2;color:#ffc2e2;text-shadow:0 0 24px #ff5fae99}
+h1{font-size:clamp(2.6rem,11vw,4.4rem)}h2{font-size:2.3rem}
+.hero{height:100svh;background:radial-gradient(60vmin 60vmin at 50% 52%,#3a1150aa,transparent 70%);display:flex;flex-direction:column;justify-content:center;align-items:center}
+#bq{width:100%;height:60svh;touch-action:none;cursor:grab;position:relative;filter:drop-shadow(0 0 7px #ff5fae66)}
+.hint{color:#8f84a8;font-size:14px;margin:4px 0}
+section{max-width:520px;margin:0 auto;padding:50px 20px}
+.r{opacity:0;transform:translateY(40px) scale(.96);transition:1s cubic-bezier(.2,.8,.2,1)}.r.in{opacity:1;transform:none}
+.ph{display:block;width:82%;margin:26px auto;padding:10px 10px 4px;border:0;background:#fff;color:#4a2a55;border-radius:6px;box-shadow:0 14px 40px #ff5fae44;font:1.4rem "Dancing Script",cursive;cursor:pointer}
+.ph.r.in{rotate:var(--t)}
+.ph img,.none{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.none{display:grid;place-items:center;background:#2a1b3d;color:#cbb6e8;font:15px "DM Sans",sans-serif}
+video{width:100%;border-radius:18px;box-shadow:0 0 40px #8a6bff66}
+#big{position:fixed;inset:0;z-index:9;background:#000e;display:grid;place-items:center}#big img{max-width:94%;max-height:90%}
+.pop{position:fixed;z-index:8;pointer-events:none;animation:up 1.2s ease-out forwards}@keyframes up{to{transform:translateY(-130px) scale(1.8);opacity:0}}
+.nav{position:fixed;top:12px;left:12px;z-index:5;color:#fff;background:#fff2;border-radius:99px;padding:4px 14px;text-decoration:none}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){#env,#letter{animation:none}}
+.card{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffc2e244;border-radius:28px;padding:32px 24px;box-shadow:0 0 50px #ff5fae22}
+.card::before{content:"❀";color:#ffd36e;font-size:26px}.card p{margin:14px 0 0;font-size:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid .ph{width:100%;margin:0;font-size:1.1rem}
+.fall{position:fixed;top:-30px;z-index:1;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(60px,110svh) rotate(420deg)}}
+.down{display:inline-block;color:#ffc2e2;text-decoration:none;font-size:28px;padding:2px 24px}
+@media (prefers-reduced-motion:reduce){.fall{display:none}.r{transition:none}}
 </style></head><body>
-<canvas id="fx"></canvas>
 <main id="m" hidden>
-  <a href="/specials">Back</a><button id="out" hidden></button>
-  <h1>Happy New Year, Sayang</h1>
-  <button id="env" type="button" aria-label="Open your letter">💌</button>
-  <div id="letter" hidden>
-    <!-- WRITE YOUR MESSAGE HERE -->
-    <p>Another year, and I still choose you.<br>Here’s to all our days in 2027. 💛</p>
+  <a class="nav" href="/specials">Back</a><button id="out" hidden></button>
+  <div class="hero">
+    <h1>Happy New Year, Sayang</h1>
+    <canvas id="bq" aria-label="A spinning bouquet made of coloured numbers"></canvas>
+    <p class="hint">Drag any way to turn it, tap to scatter 💐</p><a class="down" href="#story" aria-label="Read my letter">⌄</a>
   </div>
-  <p>Tap anywhere for fireworks</p>
+  <div id="story"></div>
+  <section class="r"><h2>I love you</h2><p>Double tap anywhere to send me hearts.</p></section>
 </main>
+<div id="big" hidden><img alt=""></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="common.js"></script>
 <script>
-const c=$("fx"),x=c.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let bits=[];
-const size=()=>{c.width=innerWidth;c.height=innerHeight};size();addEventListener("resize",size);
-function boom(px,py){const h=Math.random()*360;for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*4;bits.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:1,h:h+Math.random()*40})}}
-function frame(){x.clearRect(0,0,c.width,c.height);bits=bits.filter(p=>p.l>0);for(const p of bits){p.x+=p.dx;p.y+=p.dy;p.dy+=.04;p.l-=.013;x.fillStyle=`hsla(${p.h},100%,70%,${Math.max(0,p.l)})`;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}requestAnimationFrame(frame)}
-const rnd=()=>boom(Math.random()*c.width,Math.random()*c.height*.6);
+/* ===== EDIT THIS: your words, photos and videos, shown in this order =====
+   Replace each PASTE_..._LINK with your own link. Keep the "quote marks" around it. */
+const STORY=[
+ {title:"My dearest Sayang",text:"Another year is ending, and when I look back at it, you are in the parts I want to keep. The loud days, the quiet days, even the tired ones felt lighter because I had you to tell them to."},
+ {photos:[
+   "PASTE_PHOTO_LINK_1",
+   "PASTE_PHOTO_LINK_2",
+   "PASTE_PHOTO_LINK_3",
+   "PASTE_PHOTO_LINK_4"
+ ]},
+ {title:"Thank you",text:"Thank you for your patience when I am difficult, for your laugh when I am being silly, and for staying close when things are not easy. I don’t say it enough, but I notice, and I am grateful."},
+ {photo:"PASTE_PHOTO_LINK_5",caption:"my favourite smile"},
+ {video:"PASTE_VIDEO_LINK_1"},
+ {title:"What I wish for you",text:"I hope 2027 is gentle with you. I hope you rest well, eat well, and get the things you have been quietly hoping for. And on the days it is not gentle, I hope you remember you don’t have to face them alone."},
+ {photos:[
+   "PASTE_PHOTO_LINK_6",
+   "PASTE_PHOTO_LINK_7",
+   "PASTE_PHOTO_LINK_8",
+   "PASTE_PHOTO_LINK_9",
+   "PASTE_PHOTO_LINK_10",
+   "PASTE_PHOTO_LINK_11"
+ ]},
+ {video:"PASTE_VIDEO_LINK_2"},
+ {title:"Our 2027",text:"I want more small trips, more late night talks, more food we argue about choosing, and more photos to add to this page. Whatever the year brings, I want to go through it with you."},
+ {photo:"PASTE_PHOTO_LINK_12",caption:"us, always"}
+];
+/* ========================================================================= */
+function bouquet(){
+  const cv=$("bq"),g=cv.getContext("2d"),pts=[],sprites={};
+  const sprite=(c,d)=>sprites[c+d]||(sprites[c+d]=(()=>{const s=document.createElement("canvas");s.width=s.height=32;const x=s.getContext("2d");x.font="bold 24px monospace";x.textAlign="center";x.textBaseline="middle";x.shadowColor=c;x.shadowBlur=6;x.fillStyle=c;x.fillText(d,16,16);return s})());
+  const add=(x,y,z,c,size)=>pts.push({x,y,z,s:sprite(c,"2027143"[pts.length%7]),size,vx:(Math.random()-.5)*500,vy:(Math.random()-.5)*500,vz:(Math.random()-.5)*500});
+  const heads=[[0,-135,0]];
+  for(let i=0;i<6;i++){const a=i*1.047;heads.push([Math.cos(a)*85,-95,Math.sin(a)*85])}
+  const cols=[["#ff2e63","#ff85a8"],["#ff7ad9","#ffc2ee"],["#ffb347","#ffe08a"],["#b388ff","#ddc9ff"],["#ff4d4d","#ffa0a0"],["#fff","#ffd6ea"],["#ff5fae","#ffd1e8"]];
+  heads.forEach(([hx,hy,hz],h)=>{
+    // each bloom is a cupped rose that faces outward from the middle of the bouquet
+    let nx=hx,ny=hy+30,nz=hz;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+    let ux=-ny,uy=nx;const ul=Math.hypot(ux,uy);ux/=ul;uy/=ul;                 // two directions across the flower face
+    const vx=-nz*uy,vy=nz*ux,vz=nx*uy-ny*ux;
+    for(let i=0;i<230;i++){const t=i/230,a=i*2.39996,r=50*Math.sqrt(t)*(1+.18*Math.sin(a*5+t*9)),p=Math.cos(a)*r,q=Math.sin(a)*r,d=r*r/120-12+7*Math.sin(t*22);
+      add(hx+ux*p+vx*q+nx*d,hy+uy*p+vy*q+ny*d,hz+vz*q+nz*d,cols[h][Math.floor(t*6)%2],10)}
+    for(let i=1;i<22;i++){const t=i/22;add(hx*(1-t),hy+(150-hy)*t,hz*(1-t),"#46d17f",9)}
+  });
+  for(let i=0;i<520;i++){const t=Math.random(),a=Math.random()*6.283,r=14+t*t*105;add(Math.cos(a)*r,110-t*150,Math.sin(a)*r,i%3?"#6c5ce7":"#a29bfe",9)}
+  for(let i=0;i<110;i++){const a=i/110*6.283,l=Math.sin(a*2)*48;add(l,108+Math.abs(Math.sin(a*2))*(i%2?16:-10),24+Math.cos(a)*4,"#ffd36e",10)}
+  let ang=0,pitch=.5,speed=.008,drag=null,lastY=0,moved=0,burst=0;
+  cv.onpointerdown=e=>{drag=e.clientX;lastY=e.clientY;moved=0;cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(drag===null)return;const d=e.clientX-drag,dy=e.clientY-lastY;drag=e.clientX;lastY=e.clientY;moved+=Math.abs(d)+Math.abs(dy);pitch+=dy*.01;ang+=d*.01;speed=d*.002||speed};
+  cv.onpointerup=()=>{drag=null;if(moved<6)burst=1};cv.onpointercancel=()=>drag=null;
+  (function frame(){
+    const w=cv.clientWidth,h=cv.clientHeight,k=devicePixelRatio||1;
+    if(cv.width!==Math.round(w*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
+    g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);
+    if(drag===null){ang+=speed;speed+=(.008-speed)*.02;const home=.5+Math.round((pitch-.5)/6.2832)*6.2832;pitch+=(home-pitch)*.06}
+    burst*=.96;const C=Math.cos(ang),S=Math.sin(ang),fit=Math.min(w/290,h/340);
+    const list=pts.map(p=>{const x=p.x+p.vx*burst,z=p.z+p.vz*burst,y=p.y+p.vy*burst,X=x*C-z*S,Z=x*S+z*C;const cp=Math.cos(pitch),sp=Math.sin(pitch),Y=y*cp-Z*sp,D=Z*cp+y*sp,F=600/(600+D);return[X*F,(Y+12)*F,D,F,p]}).sort((a,b)=>b[2]-a[2]);
+    for(const[x,y,z,f,p]of list){const s=p.size*f*fit*1.35;g.globalAlpha=Math.max(.3,Math.min(1,.75-z/250));g.drawImage(p.s,w/2+x*fit-s/2,h/2+y*fit-s/2,s,s)}
+    requestAnimationFrame(frame);
+  })();
+}
+function story(){
+  const photo=(src,cap,i)=>`<button class="ph r" style="--t:${i%2?3:-3}deg"><img src="${esc(src)}" alt="${esc(cap)}">${esc(cap)}</button>`;
+  $("story").innerHTML=STORY.map((s,i)=>s.text?`<section class="r"><div class="card"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div></section>`
+    :s.video?`<section class="r"><video src="${esc(s.video)}" controls playsinline preload="metadata"></video></section>`
+    :s.photos?`<section class="grid">${s.photos.map((n,k)=>photo(n,"💗",k)).join("")}</section>`
+    :`<section>${photo(s.photo,s.caption,i)}</section>`).join("");
+  for(let i=0;i<22;i++){const p=document.createElement("i");p.className="fall";p.textContent=["🌸","✨","·","❀"][i%4];p.style.cssText=`left:${Math.random()*100}%;color:#ffc2e2;opacity:.6;font-size:${10+Math.random()*12}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*15}s`;$("m").append(p)}
+  document.querySelectorAll(".ph img,video").forEach(el=>el.onerror=()=>el.outerHTML=`<div class="none">Add ${esc(el.getAttribute("src"))}</div>`);
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.15});
+  document.querySelectorAll(".r").forEach(el=>io.observe(el));
+  $("story").onclick=e=>{const img=e.target.closest(".ph")?.querySelector("img");if(img){$("big").firstChild.src=img.src;$("big").hidden=false}};
+  $("big").onclick=()=>$("big").hidden=true;
+  addEventListener("dblclick",e=>{for(let i=0;i<8;i++){const h=document.createElement("span");h.className="pop";h.textContent=["💖","💐","✨"][i%3];h.style.cssText=`left:${e.clientX+Math.random()*90-55}px;top:${e.clientY+Math.random()*50-25}px;font-size:${18+Math.random()*20}px`;document.body.append(h);setTimeout(()=>h.remove(),1200)}});
+}
 boot(async()=>{
   const {data}=await sb.rpc("has_special",{p_event:"newyear2027"});
   if(data!==true){location.replace("/specials");return}
-  if(calm)return;
-  frame();addEventListener("pointerdown",e=>boom(e.clientX,e.clientY));setInterval(()=>document.hidden||rnd(),1300);rnd();
+  bouquet();story();
 });
-$("env").onclick=()=>{$("env").hidden=true;$("letter").hidden=false;if(!calm)for(let i=0;i<6;i++)setTimeout(rnd,i*180)};
 </script></body></html>
