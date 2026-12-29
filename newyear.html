@@ -50,6 +50,45 @@ video{width:100%;border-radius:18px;box-shadow:0 0 40px #8a6bff66}
 @keyframes rise{35%{translate:-18px -35vh}70%{translate:16px -75vh;opacity:1}to{translate:-6px -115vh;opacity:0;scale:.5}}
 @media (max-width:999px){.box{padding:30px 0}.line{max-width:320px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.pol:hover,.pol:focus-visible{animation:none}.pol span{transition:none}.lan{display:none}}
+/* flowers only at first; sides arrive on scroll */
+#bq{max-width:640px}.hero{position:relative;z-index:1;pointer-events:none}.hero canvas,.hero a{pointer-events:auto}
+main section{position:relative;z-index:1}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 i{display:inline-block;font-style:normal;animation:letter .8s cubic-bezier(.3,1.7,.5,1) both,bob 3s ease-in-out infinite;animation-delay:calc(var(--i)*60ms),calc(1.5s + var(--i)*90ms)}
+@keyframes letter{from{opacity:0;transform:translateY(-60px) rotate(-40deg) scale(.3)}}
+@keyframes bob{50%{translate:0 -6px}}
+.down{animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{translate:0 10px}}
+.side .box>*{opacity:0;visibility:hidden;transition:opacity .6s,transform .9s cubic-bezier(.25,1.5,.45,1),visibility 0s .9s}
+.side.l .box>*{transform:translateX(-45vw) rotate(-25deg)}.side.rt .box>*{transform:translateX(45vw) rotate(25deg)}
+.side .pol{opacity:0;transform:translateY(-70vh) rotate(60deg);transition:opacity .5s,transform 1s cubic-bezier(.25,1.45,.45,1)}
+.side .line{opacity:1;transform:none!important;visibility:hidden}
+body.show .side .box>*{opacity:1;visibility:visible;transform:none;transition:opacity .6s,transform 1s cubic-bezier(.25,1.4,.45,1)}
+body.show .side .line{visibility:visible}
+body.show .side .pol{opacity:1;transform:none;transition-delay:calc(var(--i)*160ms)}
+.pol{animation:sway 4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s)}
+@keyframes sway{from{rotate:-4deg}to{rotate:4deg}}
+.pol span{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s}
+.pol.flip span{transform:rotateY(180deg);transition:transform .7s}
+#wf button{animation:pulse 2s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 #ff7ad999}100%{box-shadow:0 0 0 14px #ff7ad900}}
+/* story entrance */
+section.r .card{animation:float 6s ease-in-out infinite}@keyframes float{50%{translate:0 -10px}}
+.grid .ph.r{transform:translateY(90px) rotate(20deg) scale(.6)}.grid .ph.r:nth-child(odd){transform:translateY(90px) rotate(-20deg) scale(.6)}
+.grid .ph.r.in{transform:none}.ph{transition:1s cubic-bezier(.2,.8,.2,1),scale .3s}.ph:hover{scale:1.06;z-index:2}
+.card h2{animation:glowt 2.4s ease-in-out infinite alternate}@keyframes glowt{to{text-shadow:0 0 36px #ff5fae,0 0 8px #fff}}
+/* wish lanterns drifting behind the page */
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}#sky.up{z-index:6}
+.wl{position:absolute;left:0;top:0;width:44px;height:58px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
+.wl::before{content:"";position:absolute;inset:0;border-radius:40% 40% 28% 28%;background:radial-gradient(circle at 50% 75%,#fff3b0,#ff9a3c 60%,#e0485a);box-shadow:0 0 26px 7px #ff9a3c77;animation:flick 1.8s ease-in-out infinite alternate}
+@keyframes flick{to{box-shadow:0 0 40px 14px #ff9a3caa;filter:brightness(1.15)}}
+.wl span{position:absolute;bottom:70px;left:50%;translate:-50% 8px;width:max-content;max-width:190px;padding:8px 14px;border-radius:16px;background:#fff;color:#4a2a55;font:15px/1.4 "DM Sans",sans-serif;overflow-wrap:anywhere;opacity:0;visibility:hidden;transition:.25s;pointer-events:none}
+.wl.le span{left:0;translate:0 8px}.wl.ri span{left:auto;right:0;translate:0 8px}.wl.lo span{bottom:auto;top:70px}
+.wl:hover span,.wl:focus-visible span,.wl.open span{opacity:1;visibility:visible;translate:-50% 0}
+.wl.le:hover span,.wl.le:focus-visible span,.wl.le.open span,.wl.ri:hover span,.wl.ri:focus-visible span,.wl.ri.open span{translate:0 0}
+.wl:hover::before,.wl.open::before{scale:1.25}
+.spark{position:fixed;z-index:8;pointer-events:none;color:#ffd36e;font-style:normal;animation:spark .8s ease-out forwards}@keyframes spark{to{translate:0 30px;opacity:0;rotate:180deg}}
+@media (max-width:999px){#sky{z-index:2}.wl{scale:.75}.side .box>*{opacity:1}}
+@media (prefers-reduced-motion:reduce){h1 i,.down,.pol,#wf button,section.r .card,.card h2,.wl::before{animation:none}.side .box>*,.side .pol{transition:none!important}.spark{display:none}}
+#sky{opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 1.2s}body.show #sky{opacity:1;visibility:visible}
 </style></head><body>
 <main id="m" hidden>
   <a class="nav" href="/specials">Back</a><button id="out" hidden></button>
@@ -61,11 +100,12 @@ video{width:100%;border-radius:18px;box-shadow:0 0 40px #8a6bff66}
   <div id="story"></div>
   <section class="r"><h2>I love you</h2><p>Double tap anywhere to send me hearts.</p></section>
 </main>
+<div id="sky"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <aside class="side l" id="sl" hidden><div class="box" id="mem"><h2>Our memories</h2><div class="line" id="pols"></div><p class="hint">Tap a photo to flip it</p></div></aside>
 <aside class="side rt" id="sr" hidden><div class="box" id="wish"><h2>Wishes for 2027</h2>
   <form id="wf"><input id="wi" maxlength="200" placeholder="Make a wish…" aria-label="Your wish" required autocomplete="off"><button>Release</button></form>
-  <p id="wm" role="status"></p><ul id="wl"></ul></div></aside>
+  <p id="wm" role="status"></p><p class="hint">Hover or tap a floating lantern to read it</p></div></aside>
 <div id="big" hidden><img alt=""></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="common.js"></script>
@@ -120,7 +160,7 @@ function story(){
   addEventListener("dblclick",e=>{for(let i=0;i<8;i++){const h=document.createElement("span");h.className="pop";h.textContent=["💖","💐","✨"][i%3];h.style.cssText=`left:${e.clientX+Math.random()*90-55}px;top:${e.clientY+Math.random()*50-25}px;font-size:${18+Math.random()*20}px`;document.body.append(h);setTimeout(()=>h.remove(),1200)}});
 }
 function sides(notes){
-  $("pols").innerHTML=notes.map(n=>`<button type="button" class="pol" aria-pressed="false"><span><img src="${esc(n.photo)}" alt="A memory of us"><b>${esc(n.note)}</b></span></button>`).join("");
+  $("pols").innerHTML=notes.map((n,i)=>`<button type="button" class="pol" style="--i:${i}" aria-pressed="false"><span><img src="${esc(n.photo)}" alt="A memory of us"><b>${esc(n.note)}</b></span></button>`).join("");
   $("pols").onclick=e=>{const b=e.target.closest(".pol");if(b)b.setAttribute("aria-pressed",b.classList.toggle("flip"))};
   // wide screens: panels sit on the sides. Narrow screens: they move into the page, before the last part.
   const mq=matchMedia("(min-width:1000px)");
@@ -131,10 +171,39 @@ function sides(notes){
   };
   mq.addEventListener("change",place);place();
 }
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,flying=[];
+function lantern(wish,from){
+  const el=document.createElement("button");el.type="button";el.className="wl";el.setAttribute("aria-label","Wish: "+wish);
+  el.innerHTML=`<span>${esc(wish)}</span>`;
+  // wide screens: start near either side so the lanterns are easy to catch
+  const side=innerWidth>999?(flying.length%2?Math.random()*.28:.68+Math.random()*.28):Math.random()*.85;
+  const L={el,x:from?from.x:side*innerWidth,y:from?from.y:60+Math.random()*(innerHeight-140),vx:(Math.random()-.5)*.5,vy:from?-3:(Math.random()-.5)*.4,t:Math.random()*9,held:false};
+  const hold=v=>{L.held=v;$("sky").classList.toggle("up",v)};
+  el.onpointerenter=el.onfocus=()=>hold(true);
+  el.onpointerleave=el.onblur=()=>{hold(false);el.classList.remove("open")};
+  el.onclick=()=>el.classList.toggle("open");
+  $("sky").append(el);flying.push(L);draw(L);
+  if(flying.length>25)flying.shift().el.remove();
+}
+function draw(L){
+  L.el.style.transform=`translate(${L.x}px,${L.y}px) rotate(${Math.sin(L.t)*8}deg)`;
+  L.el.classList.toggle("le",L.x<110);L.el.classList.toggle("ri",L.x>innerWidth-150);L.el.classList.toggle("lo",L.y<130);
+}
+function drift(){
+  for(const L of flying){
+    if(L.held)continue;
+    L.t+=.02;L.x+=L.vx+Math.sin(L.t*.7)*.25;L.y+=L.vy+Math.cos(L.t)*.3;
+    if(L.vy<-.4)L.vy*=.985;                       // a new lantern slows down after take-off
+    if(L.x<6||L.x>innerWidth-50){L.vx*=-1;L.x=Math.max(6,Math.min(innerWidth-50,L.x))}
+    if(L.y<50||L.y>innerHeight-70){L.vy=Math.abs(L.vy)*(L.y<50?1:-1);L.y=Math.max(50,Math.min(innerHeight-70,L.y))}
+    draw(L);
+  }
+  requestAnimationFrame(drift);
+}
 async function wishes(){
-  const {data,error}=await sb.from("special_wishes").select("wish").eq("event_id","newyear2027").order("id",{ascending:false}).limit(30);
+  const {data,error}=await sb.from("special_wishes").select("wish").eq("event_id","newyear2027").order("id",{ascending:false}).limit(25);
   if(error){$("wm").textContent="Could not load the wishes. Refresh to try again.";return}
-  $("wl").innerHTML=data.map(w=>`<li>🏮 ${esc(w.wish)}</li>`).join("");
+  data.reverse().forEach(w=>lantern(w.wish));
 }
 function lanterns(){
   $("wf").onsubmit=async e=>{
@@ -145,10 +214,24 @@ function lanterns(){
     btn.disabled=false;
     if(error){$("wm").textContent="Your wish was not saved. Try again.";return}
     $("wi").value="";$("wm").textContent="Wish released ✨";
-    const l=document.createElement("i");l.className="lan";l.style.left=r.left+r.width/2-22+"px";l.style.top=r.top-20+"px";document.body.append(l);setTimeout(()=>l.remove(),5000);
-    wishes();
+    lantern(wish,{x:r.left,y:r.top-60});
   };
-  wishes();
+  wishes();if(!calm)drift();
+}
+function magic(){
+  // greeting letters drop in one by one
+  const h=document.querySelector("h1");let i=0;h.setAttribute("aria-label",h.textContent);
+  h.innerHTML=h.textContent.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i style="--i:${i++}">${c}</i>`).join("")}</span>`).join(" ");
+  const show=()=>document.body.classList.toggle("show",scrollY>innerHeight*.3);
+  addEventListener("scroll",show,{passive:true});show();
+  if(calm)return;
+  let last=0;
+  addEventListener("pointermove",e=>{
+    const pol=e.target.closest?.(".pol");
+    document.querySelectorAll(".pol").forEach(p=>{const r=p===pol&&p.getBoundingClientRect();p.style.setProperty("--ry",r?((e.clientX-r.left)/r.width-.5)*30+"deg":"0deg");p.style.setProperty("--rx",r?(.5-(e.clientY-r.top)/r.height)*30+"deg":"0deg")});
+    if(Date.now()-last<70)return;last=Date.now();
+    const k=document.createElement("i");k.className="spark";k.textContent="✦";k.style.cssText=`left:${e.clientX+6}px;top:${e.clientY+6}px;font-size:${8+Math.random()*10}px`;document.body.append(k);setTimeout(()=>k.remove(),800);
+  },{passive:true});
 }
 function fireworks(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
@@ -173,6 +256,6 @@ boot(async()=>{
   const {data:c}=await sb.from("special_content").select("story,notes").eq("event_id","newyear2027").maybeSingle();
   if(!c){$("story").innerHTML='<section><p>Could not load the letter. Please refresh.</p></section>';bouquet();return}
   STORY=c.story;
-  bouquet();story();sides(c.notes);lanterns();fireworks();
+  bouquet();story();sides(c.notes);lanterns();fireworks();magic();
 });
 </script></body></html>
