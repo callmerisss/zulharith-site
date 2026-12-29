@@ -256,6 +256,6 @@ boot(async()=>{
   const {data:c}=await sb.from("special_content").select("story,notes").eq("event_id","newyear2027").maybeSingle();
   if(!c){$("story").innerHTML='<section><p>Could not load the letter. Please refresh.</p></section>';bouquet();return}
   STORY=c.story;
-  bouquet();story();sides(c.notes);lanterns();fireworks();magic();
+  bouquet();story();document.querySelectorAll("#story video").forEach(v=>v.volume=.5);sides(c.notes);lanterns();fireworks();magic();
 });
 </script></body></html>
