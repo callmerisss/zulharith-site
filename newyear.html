@@ -250,11 +250,21 @@ function fireworks(){
     if(!on){on=true;requestAnimationFrame(frame)}
   });
 }
+// Photos: use the copy in the private "special" bucket (folder newyear2027, same file name) if there is one, else the old link.
+async function privatePhotos(c){
+  const spots=[];
+  (function find(o){for(const k in o){const v=o[k];if(typeof v==="string"){if(v.startsWith("https://i.ibb.co/"))spots.push([o,k,"newyear2027/"+v.split("/").pop()])}else if(v&&typeof v==="object")find(v)}})([c.story,c.notes]);
+  if(!spots.length)return;
+  const {data}=await sb.storage.from("special").createSignedUrls([...new Set(spots.map(x=>x[2]))],86400);
+  const got=new Map((data||[]).filter(d=>d.signedUrl).map(d=>[d.path,d.signedUrl]));
+  spots.forEach(([o,k,path])=>{if(got.has(path))o[k]=got.get(path)});
+}
 boot(async()=>{
   const {data}=await sb.rpc("has_special",{p_event:"newyear2027"});
   if(data!==true){location.replace("/specials");return}
   const {data:c}=await sb.from("special_content").select("story,notes").eq("event_id","newyear2027").maybeSingle();
   if(!c){$("story").innerHTML='<section><p>Could not load the letter. Please refresh.</p></section>';bouquet();return}
+  await privatePhotos(c);
   STORY=c.story;
   bouquet();story();document.querySelectorAll("#story video").forEach(v=>v.volume=.5);sides(c.notes);lanterns();fireworks();magic();
 });
